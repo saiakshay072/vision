@@ -1,0 +1,991 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Club Orbit – Smart Club Hub</title>
+    <link rel="stylesheet" href="/style.css">
+</head>
+<body>
+    <!-- Auth View -->
+    <div id="auth-view" class="auth-container fade-in">
+        <div class="auth-card glass">
+            <div class="auth-header text-center">
+                <div class="logo logo-large">Club Orbit</div>
+                <p class="subtitle">Welcome to the future of club management</p>
+            </div>
+
+            <div class="auth-tabs">
+                <div class="tab-indicator" id="tab-indicator"></div>
+                <button type="button" class="tab-btn active" data-tab="login">Login</button>
+                <button type="button" class="tab-btn" data-tab="signup">Sign Up</button>
+            </div>
+
+            <form id="auth-form" class="auth-form" novalidate>
+                <div class="form-group slide-down hidden" id="role-group">
+                    <label>Select Role</label>
+                    <div class="role-pills">
+                        <label class="role-pill">
+                            <input type="radio" name="role" value="user" checked>
+                            <span>User</span>
+                        </label>
+                        <label class="role-pill">
+                            <input type="radio" name="role" value="admin">
+                            <span>Admin</span>
+                        </label>
+                        <label class="role-pill">
+                            <input type="radio" name="role" value="visitor">
+                            <span>Visitor</span>
+                        </label>
+                    </div>
+                </div>
+
+                <div class="form-group">
+                    <label for="email">Email</label>
+                    <input type="email" id="email" placeholder="name@example.com">
+                    <span class="error-msg" id="email-error"></span>
+                </div>
+
+                <div class="form-group">
+                    <label for="password">Password</label>
+                    <input type="password" id="password" placeholder="Enter your password">
+                    <span class="error-msg" id="password-error"></span>
+                </div>
+
+                <button type="submit" class="btn-glow" id="submit-btn">
+                    <span>Login to Orbit</span>
+                </button>
+            </form>
+
+            <div class="social-login">
+                <div class="divider">
+                    <span>Or continue with</span>
+                </div>
+                <div class="social-btns">
+                    <button type="button" class="social-btn glass">
+                        <svg viewBox="0 0 24 24" width="20" height="20" xmlns="http://www.w3.org/2000/svg"><path d="M22.56 12.25c0-.78-.07-1.53-.2-2.25H12v4.26h5.92c-.26 1.37-1.04 2.53-2.21 3.31v2.77h3.57c2.08-1.92 3.28-4.74 3.28-8.09z" fill="#4285F4"/><path d="M12 23c2.97 0 5.46-.98 7.28-2.66l-3.57-2.77c-.98.66-2.23 1.06-3.71 1.06-2.86 0-5.29-1.93-6.16-4.53H2.18v2.84C3.99 20.53 7.7 23 12 23z" fill="#34A853"/><path d="M5.84 14.09c-.22-.66-.35-1.36-.35-2.09s.13-1.43.35-2.09V7.07H2.18C1.43 8.55 1 10.22 1 12s.43 3.45 1.18 4.93l2.85-2.22.81-.62z" fill="#FBBC05"/><path d="M12 5.38c1.62 0 3.06.56 4.21 1.64l3.15-3.15C17.45 2.09 14.97 1 12 1 7.7 1 3.99 3.47 2.18 7.07l3.66 2.84c.87-2.6 3.3-4.53 6.16-4.53z" fill="#EA4335"/></svg>
+                        Google
+                    </button>
+                    <button type="button" class="social-btn glass">
+                        <svg viewBox="0 0 24 24" width="20" height="20" xmlns="http://www.w3.org/2000/svg" fill="currentColor"><path d="M12 .297c-6.63 0-12 5.373-12 12 0 5.303 3.438 9.8 8.205 11.385.6.113.82-.258.82-.577 0-.285-.01-1.04-.015-2.04-3.338.724-4.042-1.61-4.042-1.61C4.422 18.07 3.633 17.7 3.633 17.7c-1.087-.744.084-.729.084-.729 1.205.084 1.838 1.236 1.838 1.236 1.07 1.835 2.809 1.305 3.495.998.108-.776.417-1.305.76-1.605-2.665-.3-5.466-1.332-5.466-5.93 0-1.31.465-2.38 1.235-3.22-.135-.303-.54-1.523.105-3.176 0 0 1.005-.322 3.3 1.23.96-.267 1.98-.399 3-.405 1.02.006 2.04.138 3 .405 2.28-1.552 3.285-1.23 3.285-1.23.645 1.653.24 2.873.12 3.176.765.84 1.23 1.91 1.23 3.22 0 4.61-2.805 5.625-5.475 5.92.42.36.81 1.096.81 2.22 0 1.606-.015 2.896-.015 3.286 0 .315.21.69.825.57C20.565 22.092 24 17.592 24 12.297c0-6.627-5.373-12-12-12"/></svg>
+                        GitHub
+                    </button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Dashboard View -->
+    <div id="dashboard-view" class="hidden fade-in">
+        <!-- Navbar -->
+        <header class="navbar glass">
+            <div class="logo">Club Orbit</div>
+            <button id="menu-toggle" class="menu-toggle">
+                <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="3" y1="12" x2="21" y2="12"></line><line x1="3" y1="6" x2="21" y2="6"></line><line x1="3" y1="18" x2="21" y2="18"></line></svg>
+            </button>
+        </header>
+
+        <div class="layout-wrapper">
+            <!-- Sidebar -->
+            <aside id="sidebar" class="sidebar glass">
+                <nav>
+                    <ul>
+                        <li><a href="#" class="nav-link active" data-target="dashboard">Dashboard</a></li>
+                        <li><a href="#" class="nav-link" data-target="events">Events</a></li>
+                        <li><a href="#" class="nav-link" data-target="challenges">Challenges</a></li>
+                        <li><a href="#" class="nav-link" data-target="team">Team</a></li>
+                        <li><a href="#" class="nav-link" data-target="projects">Projects</a></li>
+                        <li><a href="#" class="nav-link" data-target="gallery">Gallery</a></li>
+                        <li><a href="#" class="nav-link" data-target="leaderboard">Leaderboard</a></li>
+                        <li><a href="#" class="nav-link" data-target="profile">Profile</a></li>
+                        <li><a href="#" class="nav-link" data-target="settings">Settings</a></li>
+                        <li style="margin-top: auto;"><a href="#" id="logout-btn" style="color: #ef4444;">Logout</a></li>
+                    </ul>
+                </nav>
+            </aside>
+
+            <!-- Main Content -->
+            <main class="main-content">
+                <!-- Dashboard Page -->
+                <div id="view-dashboard" class="page-view active-view dashboard-layout">
+                    <!-- Header Section -->
+                    <div class="dashboard-header glass">
+                        <div class="user-info">
+                            <h1>Hello, User 👋</h1>
+                            <span class="rank-badge">Orbit Explorer</span>
+                        </div>
+                        <div class="xp-section">
+                            <div class="xp-labels">
+                                <span>Level 12</span>
+                                <span>2,450 / 3,000 XP</span>
+                            </div>
+                            <div class="xp-bar-container">
+                                <div class="xp-bar-fill" id="xp-bar"></div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Stats Grid -->
+                    <div class="stats-grid">
+                        <div class="stat-card glass">
+                            <h3>Events Joined</h3>
+                            <div class="stat-value">24</div>
+                            <div class="stat-trend positive">+3 this month</div>
+                        </div>
+                        <div class="stat-card glass">
+                            <h3>Challenges</h3>
+                            <div class="stat-value">18</div>
+                            <div class="stat-trend positive">+5 this week</div>
+                        </div>
+                        <div class="stat-card glass">
+                            <h3>Current Rank</h3>
+                            <div class="stat-value">Top 5%</div>
+                            <div class="stat-trend neutral">Steady</div>
+                        </div>
+                        <div class="stat-card glass">
+                            <h3>Projects</h3>
+                            <div class="stat-value">7</div>
+                            <div class="stat-trend positive">+1 this month</div>
+                        </div>
+                    </div>
+
+                    <!-- Main Dashboard Grid -->
+                    <div class="dashboard-grid">
+                        <!-- Left Column -->
+                        <div class="dashboard-left">
+                            <!-- Heatmap -->
+                            <div class="dashboard-section glass" style="margin-bottom: 1.5rem;">
+                                <h2>Activity Heatmap</h2>
+                                <div class="heatmap-container" id="heatmap-container">
+                                    <!-- JS will populate -->
+                                </div>
+                            </div>
+
+                            <!-- Charts -->
+                            <div class="dashboard-section glass" style="margin-bottom: 1.5rem;">
+                                <h2>Performance Overview</h2>
+                                <div class="charts-container">
+                                    <div class="chart-box">
+                                        <h4>Weekly Activity</h4>
+                                        <div class="mock-bar-chart">
+                                            <div class="bar" style="height: 40%"></div>
+                                            <div class="bar" style="height: 70%"></div>
+                                            <div class="bar" style="height: 50%"></div>
+                                            <div class="bar" style="height: 90%"></div>
+                                            <div class="bar" style="height: 30%"></div>
+                                            <div class="bar" style="height: 80%"></div>
+                                            <div class="bar" style="height: 60%"></div>
+                                        </div>
+                                    </div>
+                                    <div class="chart-box">
+                                        <h4>XP Growth</h4>
+                                        <div class="mock-line-chart">
+                                            <svg viewBox="0 0 100 40" preserveAspectRatio="none">
+                                                <path d="M0,30 Q20,25 40,15 T80,10 T100,5" fill="none" stroke="var(--primary)" stroke-width="2"/>
+                                                <path d="M0,30 Q20,25 40,15 T80,10 T100,5 L100,40 L0,40 Z" fill="url(#gradient)" opacity="0.2"/>
+                                                <defs>
+                                                    <linearGradient id="gradient" x1="0" y1="0" x2="0" y2="1">
+                                                        <stop offset="0%" stop-color="var(--primary)"/>
+                                                        <stop offset="100%" stop-color="transparent"/>
+                                                    </linearGradient>
+                                                </defs>
+                                            </svg>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+
+                            <!-- Recommended Challenges -->
+                            <div class="dashboard-section glass">
+                                <h2>Recommended Challenges</h2>
+                                <div class="challenges-grid">
+                                    <div class="challenge-card">
+                                        <div class="challenge-icon">💻</div>
+                                        <div class="challenge-info">
+                                            <h4>100 Days of Code</h4>
+                                            <p>Build a habit of coding daily.</p>
+                                        </div>
+                                        <button class="btn-glow small">Join</button>
+                                    </div>
+                                    <div class="challenge-card">
+                                        <div class="challenge-icon">🎨</div>
+                                        <div class="challenge-info">
+                                            <h4>UI/UX Redesign</h4>
+                                            <p>Revamp an old project's interface.</p>
+                                        </div>
+                                        <button class="btn-glow small">Join</button>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Right Column -->
+                        <div class="dashboard-right">
+                            <div class="dashboard-section glass" style="height: 100%;">
+                                <h2>Activity Feed</h2>
+                                <div class="activity-feed">
+                                    <div class="activity-item">
+                                        <div class="activity-dot"></div>
+                                        <div class="activity-content">
+                                            <p><strong>You</strong> completed the <em>React Basics</em> challenge.</p>
+                                            <span class="activity-time">2 hours ago</span>
+                                        </div>
+                                    </div>
+                                    <div class="activity-item">
+                                        <div class="activity-dot"></div>
+                                        <div class="activity-content">
+                                            <p><strong>You</strong> joined the <em>Hackathon 2026</em> event.</p>
+                                            <span class="activity-time">Yesterday</span>
+                                        </div>
+                                    </div>
+                                    <div class="activity-item">
+                                        <div class="activity-dot"></div>
+                                        <div class="activity-content">
+                                            <p><strong>Alex</strong> commented on your project.</p>
+                                            <span class="activity-time">2 days ago</span>
+                                        </div>
+                                    </div>
+                                    <div class="activity-item">
+                                        <div class="activity-dot"></div>
+                                        <div class="activity-content">
+                                            <p><strong>You</strong> reached <em>Orbit Explorer</em> rank!</p>
+                                            <span class="activity-time">1 week ago</span>
+                                        </div>
+                                    </div>
+                                    <div class="activity-item">
+                                        <div class="activity-dot"></div>
+                                        <div class="activity-content">
+                                            <p><strong>Sarah</strong> invited you to a team.</p>
+                                            <span class="activity-time">2 weeks ago</span>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Events Page -->
+                <div id="view-events" class="page-view hidden">
+                    <div class="events-header">
+                        <h1>Events</h1>
+                        <div class="events-tabs">
+                            <button class="event-tab active" data-target="upcoming">Upcoming</button>
+                            <button class="event-tab" data-target="past">Past</button>
+                        </div>
+                    </div>
+
+                    <div id="events-upcoming" class="events-grid active-grid">
+                        <!-- Card 1 -->
+                        <div class="event-card glass" data-title="Global Hackathon 2026" data-date="2026-10-15T10:00:00" data-img="https://picsum.photos/seed/hackathon/400/200" data-desc="Join developers worldwide for a 48-hour coding marathon. Build innovative solutions, network with industry leaders, and win amazing prizes! Food and drinks provided for in-person attendees.">
+                            <div class="event-banner" style="background-image: url('https://picsum.photos/seed/hackathon/400/200')"></div>
+                            <div class="event-content">
+                                <h3>Global Hackathon 2026</h3>
+                                <p class="event-time">📅 Oct 15, 2026 • 10:00 AM</p>
+                                <div class="countdown" data-date="2026-10-15T10:00:00">Calculating...</div>
+                                <div class="seats-progress">
+                                    <div class="seats-labels"><span>120 / 150 Seats</span><span>80%</span></div>
+                                    <div class="progress-bar"><div class="progress-fill" style="width: 80%"></div></div>
+                                </div>
+                                <button class="btn-glow register-btn">Register Now</button>
+                            </div>
+                        </div>
+                        <!-- Card 2 -->
+                        <div class="event-card glass" data-title="AI & Future Tech Meetup" data-date="2026-11-02T18:30:00" data-img="https://picsum.photos/seed/ai/400/200" data-desc="Explore the latest advancements in Artificial Intelligence and how it's shaping the future of technology. Featuring guest speakers from top tech companies.">
+                            <div class="event-banner" style="background-image: url('https://picsum.photos/seed/ai/400/200')"></div>
+                            <div class="event-content">
+                                <h3>AI & Future Tech Meetup</h3>
+                                <p class="event-time">📅 Nov 02, 2026 • 6:30 PM</p>
+                                <div class="countdown" data-date="2026-11-02T18:30:00">Calculating...</div>
+                                <div class="seats-progress">
+                                    <div class="seats-labels"><span>45 / 50 Seats</span><span>90%</span></div>
+                                    <div class="progress-bar"><div class="progress-fill" style="width: 90%"></div></div>
+                                </div>
+                                <button class="btn-glow register-btn">Register Now</button>
+                            </div>
+                        </div>
+                        <!-- Card 3 -->
+                        <div class="event-card glass" data-title="UI/UX Design Workshop" data-date="2026-12-10T14:00:00" data-img="https://picsum.photos/seed/design/400/200" data-desc="A hands-on workshop covering the fundamentals of user interface and user experience design. Perfect for beginners and intermediate designers.">
+                            <div class="event-banner" style="background-image: url('https://picsum.photos/seed/design/400/200')"></div>
+                            <div class="event-content">
+                                <h3>UI/UX Design Workshop</h3>
+                                <p class="event-time">📅 Dec 10, 2026 • 2:00 PM</p>
+                                <div class="countdown" data-date="2026-12-10T14:00:00">Calculating...</div>
+                                <div class="seats-progress">
+                                    <div class="seats-labels"><span>10 / 30 Seats</span><span>33%</span></div>
+                                    <div class="progress-bar"><div class="progress-fill" style="width: 33%"></div></div>
+                                </div>
+                                <button class="btn-glow register-btn">Register Now</button>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div id="events-past" class="events-grid hidden">
+                        <!-- Past Card 1 -->
+                        <div class="event-card glass past-event" data-title="Web3 Developer Summit" data-date="2026-02-10T09:00:00" data-img="https://picsum.photos/seed/web3/400/200" data-desc="A deep dive into decentralized applications, smart contracts, and the future of the web. Thanks to everyone who attended!">
+                            <div class="event-banner" style="background-image: url('https://picsum.photos/seed/web3/400/200')">
+                                <div class="past-overlay">Completed</div>
+                            </div>
+                            <div class="event-content">
+                                <h3>Web3 Developer Summit</h3>
+                                <p class="event-time">📅 Feb 10, 2026 • 09:00 AM</p>
+                                <div class="seats-progress">
+                                    <div class="seats-labels"><span>200 / 200 Seats</span><span>100%</span></div>
+                                    <div class="progress-bar"><div class="progress-fill" style="width: 100%; background: var(--text-muted)"></div></div>
+                                </div>
+                                <button class="btn-glow register-btn disabled" disabled>View Recap</button>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Challenges Page -->
+                <div id="view-challenges" class="page-view hidden">
+                    <div class="challenges-header">
+                        <h1>Challenges</h1>
+                        <div class="filters-bar">
+                            <select id="filter-difficulty" class="glass-select">
+                                <option value="all">All Difficulties</option>
+                                <option value="easy">Easy</option>
+                                <option value="medium">Medium</option>
+                                <option value="hard">Hard</option>
+                            </select>
+                            <select id="filter-category" class="glass-select">
+                                <option value="all">All Categories</option>
+                                <option value="frontend">Frontend</option>
+                                <option value="backend">Backend</option>
+                                <option value="design">Design</option>
+                            </select>
+                        </div>
+                    </div>
+                    <div class="challenges-layout">
+                        <div class="challenges-list" id="challenges-list">
+                            <!-- Card 1 -->
+                            <div class="challenge-card glass" data-difficulty="easy" data-category="frontend">
+                                <div class="card-header">
+                                    <h3>Build a Glassmorphism Login</h3>
+                                    <span class="tag diff-easy">Easy</span>
+                                </div>
+                                <div class="tags">
+                                    <span class="tag cat-frontend">Frontend</span>
+                                    <span class="tag">HTML/CSS</span>
+                                </div>
+                                <p class="deadline">⏳ Deadline: Oct 20, 2026</p>
+                            </div>
+                            <!-- Card 2 -->
+                            <div class="challenge-card glass" data-difficulty="medium" data-category="backend">
+                                <div class="card-header">
+                                    <h3>REST API with Node.js</h3>
+                                    <span class="tag diff-medium">Medium</span>
+                                </div>
+                                <div class="tags">
+                                    <span class="tag cat-backend">Backend</span>
+                                    <span class="tag">Express</span>
+                                    <span class="tag">MongoDB</span>
+                                </div>
+                                <p class="deadline">⏳ Deadline: Oct 25, 2026</p>
+                            </div>
+                            <!-- Card 3 -->
+                            <div class="challenge-card glass" data-difficulty="hard" data-category="design">
+                                <div class="card-header">
+                                    <h3>Dashboard UI/UX Redesign</h3>
+                                    <span class="tag diff-hard">Hard</span>
+                                </div>
+                                <div class="tags">
+                                    <span class="tag cat-design">Design</span>
+                                    <span class="tag">Figma</span>
+                                </div>
+                                <p class="deadline">⏳ Deadline: Nov 05, 2026</p>
+                            </div>
+                        </div>
+                        
+                        <div class="submission-panel glass">
+                            <h3>Submit Solution</h3>
+                            <p class="selected-challenge-text" id="selected-challenge-text">Select a challenge to submit.</p>
+                            <div class="input-group">
+                                <input type="url" id="github-link" class="glass-input" placeholder="https://github.com/username/repo" disabled>
+                                <button id="submit-solution-btn" class="btn-glow" disabled>Submit</button>
+                            </div>
+                            <div class="preview-card hidden" id="preview-card">
+                                <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="var(--secondary)" stroke-width="2"><path d="M9 19c-5 1.5-5-2.5-7-3m14 6v-3.87a3.37 3.37 0 0 0-.94-2.61c3.14-.35 6.44-1.54 6.44-7A5.44 5.44 0 0 0 20 4.77 5.07 5.07 0 0 0 19.91 1S18.73.65 16 2.48a13.38 13.38 0 0 0-7 0C6.27.65 5.09 1 5.09 1A5.07 5.07 0 0 0 5 4.77a5.44 5.44 0 0 0-1.5 3.78c0 5.42 3.3 6.61 6.44 7A3.37 3.37 0 0 0 9 18.13V22"></path></svg>
+                                <div class="preview-content">
+                                    <h4>Repository Link</h4>
+                                    <span id="preview-link">github.com/...</span>
+                                </div>
+                            </div>
+                            <div class="submission-history">
+                                <h4>History</h4>
+                                <ul id="history-list" class="history-list">
+                                    <li class="history-item"><span>✅ Portfolio Website</span> <small>2 days ago</small></li>
+                                </ul>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Team Page -->
+                <div id="view-team" class="page-view hidden">
+                    <div class="team-header">
+                        <h1>Our Team</h1>
+                        <div class="filters-bar">
+                            <select id="filter-team-domain" class="glass-select">
+                                <option value="all">All Domains</option>
+                                <option value="leadership">Leadership</option>
+                                <option value="engineering">Engineering</option>
+                                <option value="design">Design</option>
+                            </select>
+                        </div>
+                    </div>
+
+                    <div class="team-grid" id="team-grid">
+                        <!-- Team Member 1 -->
+                        <div class="team-card-wrapper" data-domain="leadership">
+                            <div class="team-card-inner">
+                                <div class="team-card-front glass">
+                                    <img src="https://picsum.photos/seed/team1/150/150" alt="Sarah Jenkins">
+                                    <h3>Sarah Jenkins</h3>
+                                    <p class="team-role">President</p>
+                                </div>
+                                <div class="team-card-back glass">
+                                    <h3>Sarah Jenkins</h3>
+                                    <p class="team-bio">Leading the club to new heights with a passion for tech and community building.</p>
+                                    <div class="team-skills">
+                                        <span class="tag">Management</span>
+                                        <span class="tag">Strategy</span>
+                                        <span class="tag">Public Speaking</span>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Team Member 2 -->
+                        <div class="team-card-wrapper" data-domain="engineering">
+                            <div class="team-card-inner">
+                                <div class="team-card-front glass">
+                                    <img src="https://picsum.photos/seed/team2/150/150" alt="Marcus Chen">
+                                    <h3>Marcus Chen</h3>
+                                    <p class="team-role">Lead Developer</p>
+                                </div>
+                                <div class="team-card-back glass">
+                                    <h3>Marcus Chen</h3>
+                                    <p class="team-bio">Full-stack wizard who loves optimizing architectures and mentoring juniors.</p>
+                                    <div class="team-skills">
+                                        <span class="tag">React</span>
+                                        <span class="tag">Node.js</span>
+                                        <span class="tag">AWS</span>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Team Member 3 -->
+                        <div class="team-card-wrapper" data-domain="design">
+                            <div class="team-card-inner">
+                                <div class="team-card-front glass">
+                                    <img src="https://picsum.photos/seed/team3/150/150" alt="Elena Rodriguez">
+                                    <h3>Elena Rodriguez</h3>
+                                    <p class="team-role">UI/UX Lead</p>
+                                </div>
+                                <div class="team-card-back glass">
+                                    <h3>Elena Rodriguez</h3>
+                                    <p class="team-bio">Crafting pixel-perfect, accessible, and beautiful user experiences.</p>
+                                    <div class="team-skills">
+                                        <span class="tag">Figma</span>
+                                        <span class="tag">Prototyping</span>
+                                        <span class="tag">CSS</span>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Team Member 4 -->
+                        <div class="team-card-wrapper" data-domain="engineering">
+                            <div class="team-card-inner">
+                                <div class="team-card-front glass">
+                                    <img src="https://picsum.photos/seed/team4/150/150" alt="David Kim">
+                                    <h3>David Kim</h3>
+                                    <p class="team-role">Backend Engineer</p>
+                                </div>
+                                <div class="team-card-back glass">
+                                    <h3>David Kim</h3>
+                                    <p class="team-bio">Data structures enthusiast and database optimization expert.</p>
+                                    <div class="team-skills">
+                                        <span class="tag">Python</span>
+                                        <span class="tag">PostgreSQL</span>
+                                        <span class="tag">Docker</span>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Team Member 5 -->
+                        <div class="team-card-wrapper" data-domain="leadership">
+                            <div class="team-card-inner">
+                                <div class="team-card-front glass">
+                                    <img src="https://picsum.photos/seed/team5/150/150" alt="Aisha Patel">
+                                    <h3>Aisha Patel</h3>
+                                    <p class="team-role">Vice President</p>
+                                </div>
+                                <div class="team-card-back glass">
+                                    <h3>Aisha Patel</h3>
+                                    <p class="team-bio">Organizing events, managing sponsorships, and keeping the team on track.</p>
+                                    <div class="team-skills">
+                                        <span class="tag">Operations</span>
+                                        <span class="tag">Finance</span>
+                                        <span class="tag">Marketing</span>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Team Member 6 -->
+                        <div class="team-card-wrapper" data-domain="design">
+                            <div class="team-card-inner">
+                                <div class="team-card-front glass">
+                                    <img src="https://picsum.photos/seed/team6/150/150" alt="Tom Wilson">
+                                    <h3>Tom Wilson</h3>
+                                    <p class="team-role">Graphic Designer</p>
+                                </div>
+                                <div class="team-card-back glass">
+                                    <h3>Tom Wilson</h3>
+                                    <p class="team-bio">Creating stunning visuals, branding, and marketing materials for the club.</p>
+                                    <div class="team-skills">
+                                        <span class="tag">Illustrator</span>
+                                        <span class="tag">Photoshop</span>
+                                        <span class="tag">Branding</span>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Projects Page -->
+                <div id="view-projects" class="page-view hidden">
+                    <div class="projects-header">
+                        <h1>Projects</h1>
+                        <div class="filters-bar">
+                            <select id="filter-project-tech" class="glass-select">
+                                <option value="all">All Technologies</option>
+                                <option value="react">React</option>
+                                <option value="node">Node.js</option>
+                                <option value="python">Python</option>
+                                <option value="uiux">UI/UX</option>
+                            </select>
+                        </div>
+                    </div>
+
+                    <div class="projects-grid" id="projects-grid">
+                        <!-- Project 1 -->
+                        <div class="project-card glass" data-tech="react">
+                            <div class="project-img" style="background-image: url('https://picsum.photos/seed/proj1/400/250')">
+                                <button class="like-btn">
+                                    <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z"></path></svg>
+                                </button>
+                            </div>
+                            <div class="project-content">
+                                <h3>Orbit Dashboard</h3>
+                                <div class="tags">
+                                    <span class="tag">React</span>
+                                    <span class="tag">Tailwind</span>
+                                </div>
+                                <p class="project-desc">A modern, glassmorphism dashboard for managing club activities and events.</p>
+                                <div class="project-actions">
+                                    <button class="btn-outline">
+                                        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M9 19c-5 1.5-5-2.5-7-3m14 6v-3.87a3.37 3.37 0 0 0-.94-2.61c3.14-.35 6.44-1.54 6.44-7A5.44 5.44 0 0 0 20 4.77 5.07 5.07 0 0 0 19.91 1S18.73.65 16 2.48a13.38 13.38 0 0 0-7 0C6.27.65 5.09 1 5.09 1A5.07 5.07 0 0 0 5 4.77a5.44 5.44 0 0 0-1.5 3.78c0 5.42 3.3 6.61 6.44 7A3.37 3.37 0 0 0 9 18.13V22"></path></svg>
+                                        GitHub
+                                    </button>
+                                    <button class="btn-glow">Live Demo</button>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Project 2 -->
+                        <div class="project-card glass" data-tech="node">
+                            <div class="project-img" style="background-image: url('https://picsum.photos/seed/proj2/400/250')">
+                                <button class="like-btn">
+                                    <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z"></path></svg>
+                                </button>
+                            </div>
+                            <div class="project-content">
+                                <h3>API Gateway</h3>
+                                <div class="tags">
+                                    <span class="tag">Node.js</span>
+                                    <span class="tag">Express</span>
+                                </div>
+                                <p class="project-desc">A scalable API gateway handling authentication and routing for microservices.</p>
+                                <div class="project-actions">
+                                    <button class="btn-outline">
+                                        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M9 19c-5 1.5-5-2.5-7-3m14 6v-3.87a3.37 3.37 0 0 0-.94-2.61c3.14-.35 6.44-1.54 6.44-7A5.44 5.44 0 0 0 20 4.77 5.07 5.07 0 0 0 19.91 1S18.73.65 16 2.48a13.38 13.38 0 0 0-7 0C6.27.65 5.09 1 5.09 1A5.07 5.07 0 0 0 5 4.77a5.44 5.44 0 0 0-1.5 3.78c0 5.42 3.3 6.61 6.44 7A3.37 3.37 0 0 0 9 18.13V22"></path></svg>
+                                        GitHub
+                                    </button>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Project 3 -->
+                        <div class="project-card glass" data-tech="python">
+                            <div class="project-img" style="background-image: url('https://picsum.photos/seed/proj3/400/250')">
+                                <button class="like-btn">
+                                    <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z"></path></svg>
+                                </button>
+                            </div>
+                            <div class="project-content">
+                                <h3>Data Analyzer</h3>
+                                <div class="tags">
+                                    <span class="tag">Python</span>
+                                    <span class="tag">Pandas</span>
+                                </div>
+                                <p class="project-desc">A tool for processing and visualizing large datasets with interactive charts.</p>
+                                <div class="project-actions">
+                                    <button class="btn-outline">
+                                        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M9 19c-5 1.5-5-2.5-7-3m14 6v-3.87a3.37 3.37 0 0 0-.94-2.61c3.14-.35 6.44-1.54 6.44-7A5.44 5.44 0 0 0 20 4.77 5.07 5.07 0 0 0 19.91 1S18.73.65 16 2.48a13.38 13.38 0 0 0-7 0C6.27.65 5.09 1 5.09 1A5.07 5.07 0 0 0 5 4.77a5.44 5.44 0 0 0-1.5 3.78c0 5.42 3.3 6.61 6.44 7A3.37 3.37 0 0 0 9 18.13V22"></path></svg>
+                                        GitHub
+                                    </button>
+                                    <button class="btn-glow">Live Demo</button>
+                                </div>
+                            </div>
+                        </div>
+                        
+                        <!-- Project 4 -->
+                        <div class="project-card glass" data-tech="uiux">
+                            <div class="project-img" style="background-image: url('https://picsum.photos/seed/proj4/400/250')">
+                                <button class="like-btn">
+                                    <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z"></path></svg>
+                                </button>
+                            </div>
+                            <div class="project-content">
+                                <h3>Mobile App Concept</h3>
+                                <div class="tags">
+                                    <span class="tag">Figma</span>
+                                    <span class="tag">UI/UX</span>
+                                </div>
+                                <p class="project-desc">A complete design system and prototype for a fitness tracking application.</p>
+                                <div class="project-actions">
+                                    <button class="btn-glow">View Prototype</button>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Gallery Page -->
+                <div id="view-gallery" class="page-view hidden">
+                    <div class="gallery-header">
+                        <h1>Gallery</h1>
+                        <p>Photos and memories from our past events and meetups.</p>
+                    </div>
+
+                    <div class="gallery-grid">
+                        <!-- Gallery Items -->
+                        <div class="gallery-item glass">
+                            <img src="https://picsum.photos/seed/gal1/600/800" alt="Hackathon 2025" loading="lazy">
+                            <div class="gallery-overlay">
+                                <span class="gallery-caption">Hackathon 2025</span>
+                                <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="8"></circle><line x1="21" y1="21" x2="16.65" y2="16.65"></line><line x1="11" y1="8" x2="11" y2="14"></line><line x1="8" y1="11" x2="14" y2="11"></line></svg>
+                            </div>
+                        </div>
+                        <div class="gallery-item glass">
+                            <img src="https://picsum.photos/seed/gal2/600/400" alt="Team Building Retreat" loading="lazy">
+                            <div class="gallery-overlay">
+                                <span class="gallery-caption">Team Building Retreat</span>
+                                <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="8"></circle><line x1="21" y1="21" x2="16.65" y2="16.65"></line><line x1="11" y1="8" x2="11" y2="14"></line><line x1="8" y1="11" x2="14" y2="11"></line></svg>
+                            </div>
+                        </div>
+                        <div class="gallery-item glass">
+                            <img src="https://picsum.photos/seed/gal3/600/600" alt="UI/UX Workshop" loading="lazy">
+                            <div class="gallery-overlay">
+                                <span class="gallery-caption">UI/UX Workshop</span>
+                                <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="8"></circle><line x1="21" y1="21" x2="16.65" y2="16.65"></line><line x1="11" y1="8" x2="11" y2="14"></line><line x1="8" y1="11" x2="14" y2="11"></line></svg>
+                            </div>
+                        </div>
+                        <div class="gallery-item glass">
+                            <img src="https://picsum.photos/seed/gal4/600/900" alt="Annual Tech Conference" loading="lazy">
+                            <div class="gallery-overlay">
+                                <span class="gallery-caption">Annual Tech Conference</span>
+                                <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="8"></circle><line x1="21" y1="21" x2="16.65" y2="16.65"></line><line x1="11" y1="8" x2="11" y2="14"></line><line x1="8" y1="11" x2="14" y2="11"></line></svg>
+                            </div>
+                        </div>
+                        <div class="gallery-item glass">
+                            <img src="https://picsum.photos/seed/gal5/600/500" alt="Late Night Coding" loading="lazy">
+                            <div class="gallery-overlay">
+                                <span class="gallery-caption">Late Night Coding</span>
+                                <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="8"></circle><line x1="21" y1="21" x2="16.65" y2="16.65"></line><line x1="11" y1="8" x2="11" y2="14"></line><line x1="8" y1="11" x2="14" y2="11"></line></svg>
+                            </div>
+                        </div>
+                        <div class="gallery-item glass">
+                            <img src="https://picsum.photos/seed/gal6/600/700" alt="Project Showcase" loading="lazy">
+                            <div class="gallery-overlay">
+                                <span class="gallery-caption">Project Showcase</span>
+                                <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="8"></circle><line x1="21" y1="21" x2="16.65" y2="16.65"></line><line x1="11" y1="8" x2="11" y2="14"></line><line x1="8" y1="11" x2="14" y2="11"></line></svg>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Leaderboard Page -->
+                <div id="view-leaderboard" class="page-view hidden">
+                    <div class="leaderboard-header">
+                        <h1>Leaderboard</h1>
+                        <p>Top performers and most active members.</p>
+                    </div>
+                    
+                    <div class="podium-container">
+                        <!-- Top 3 -->
+                        <div class="podium-item rank-2 glass">
+                            <div class="podium-rank">#2</div>
+                            <img src="https://picsum.photos/seed/user2/60/60" alt="Avatar" class="podium-avatar">
+                            <h3 class="podium-name">Jane Smith</h3>
+                            <p class="podium-score">12,450 XP</p>
+                        </div>
+                        <div class="podium-item rank-1 glass">
+                            <div class="podium-rank glow">#1</div>
+                            <img src="https://picsum.photos/seed/user1/80/80" alt="Avatar" class="podium-avatar">
+                            <h3 class="podium-name">Alex Chen</h3>
+                            <p class="podium-score">15,200 XP</p>
+                        </div>
+                        <div class="podium-item rank-3 glass">
+                            <div class="podium-rank">#3</div>
+                            <img src="https://picsum.photos/seed/user3/60/60" alt="Avatar" class="podium-avatar">
+                            <h3 class="podium-name">Sam Taylor</h3>
+                            <p class="podium-score">11,800 XP</p>
+                        </div>
+                    </div>
+
+                    <div class="leaderboard-table-container glass">
+                        <table class="leaderboard-table">
+                            <thead>
+                                <tr>
+                                    <th>Rank</th>
+                                    <th>Member</th>
+                                    <th style="text-align: right;">Score</th>
+                                </tr>
+                            </thead>
+                            <tbody id="leaderboard-body">
+                                <tr class="leaderboard-row">
+                                    <td class="rank-col">#4</td>
+                                    <td class="member-col">
+                                        <img src="https://picsum.photos/seed/user4/40/40" alt="Avatar">
+                                        <span>Michael Lee</span>
+                                    </td>
+                                    <td class="score-col">10,500 XP</td>
+                                </tr>
+                                <tr class="leaderboard-row">
+                                    <td class="rank-col">#5</td>
+                                    <td class="member-col">
+                                        <img src="https://picsum.photos/seed/user5/40/40" alt="Avatar">
+                                        <span>Sarah Connor</span>
+                                    </td>
+                                    <td class="score-col">9,200 XP</td>
+                                </tr>
+                                <tr class="leaderboard-row">
+                                    <td class="rank-col">#6</td>
+                                    <td class="member-col">
+                                        <img src="https://picsum.photos/seed/user6/40/40" alt="Avatar">
+                                        <span>David Kim</span>
+                                    </td>
+                                    <td class="score-col">8,750 XP</td>
+                                </tr>
+                                <tr class="leaderboard-row">
+                                    <td class="rank-col">#7</td>
+                                    <td class="member-col">
+                                        <img src="https://picsum.photos/seed/user7/40/40" alt="Avatar">
+                                        <span>Emily Davis</span>
+                                    </td>
+                                    <td class="score-col">8,100 XP</td>
+                                </tr>
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+
+                <!-- Profile Page -->
+                <div id="view-profile" class="page-view hidden">
+                    <div class="profile-header-title">
+                        <h1>My Profile</h1>
+                    </div>
+                    <div class="profile-layout">
+                        <!-- Left Column: User Info Card -->
+                        <div class="profile-card glass">
+                            <div class="profile-avatar-container">
+                                <img src="https://picsum.photos/seed/user1/120/120" alt="Avatar" class="profile-avatar-large">
+                                <div class="profile-status online"></div>
+                            </div>
+                            <h2 class="profile-name">Alex Chen</h2>
+                            <p class="profile-role">Frontend Developer</p>
+                            <p class="profile-bio">Passionate about building beautiful, interactive web experiences. Always learning, always coding.</p>
+                            
+                            <div class="profile-skills">
+                                <span class="tag">JavaScript</span>
+                                <span class="tag">React</span>
+                                <span class="tag">CSS/Sass</span>
+                                <span class="tag">Figma</span>
+                            </div>
+
+                            <div class="profile-socials">
+                                <a href="#" class="social-icon" title="GitHub">
+                                    <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M9 19c-5 1.5-5-2.5-7-3m14 6v-3.87a3.37 3.37 0 0 0-.94-2.61c3.14-.35 6.44-1.54 6.44-7A5.44 5.44 0 0 0 20 4.77 5.07 5.07 0 0 0 19.91 1S18.73.65 16 2.48a13.38 13.38 0 0 0-7 0C6.27.65 5.09 1 5.09 1A5.07 5.07 0 0 0 5 4.77a5.44 5.44 0 0 0-1.5 3.78c0 5.42 3.3 6.61 6.44 7A3.37 3.37 0 0 0 9 18.13V22"></path></svg>
+                                </a>
+                                <a href="#" class="social-icon" title="Twitter">
+                                    <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M23 3a10.9 10.9 0 0 1-3.14 1.53 4.48 4.48 0 0 0-7.86 3v1A10.66 10.66 0 0 1 3 4s-4 9 5 13a11.64 11.64 0 0 1-7 2c9 5 20 0 20-11.5a4.5 4.5 0 0 0-.08-.83A7.72 7.72 0 0 0 23 3z"></path></svg>
+                                </a>
+                                <a href="#" class="social-icon" title="LinkedIn">
+                                    <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M16 8a6 6 0 0 1 6 6v7h-4v-7a2 2 0 0 0-2-2 2 2 0 0 0-2 2v7h-4v-7a6 6 0 0 1 6-6z"></path><rect x="2" y="9" width="4" height="12"></rect><circle cx="4" cy="4" r="2"></circle></svg>
+                                </a>
+                            </div>
+                        </div>
+
+                        <!-- Right Column: Stats & Badges -->
+                        <div class="profile-stats-container">
+                            <div class="profile-stat-cards">
+                                <div class="stat-card glass">
+                                    <h3>Rank</h3>
+                                    <p class="stat-value glow-text">Orbit Explorer</p>
+                                </div>
+                                <div class="stat-card glass">
+                                    <h3>Total XP</h3>
+                                    <p class="stat-value">15,200</p>
+                                </div>
+                            </div>
+
+                            <div class="profile-badges glass">
+                                <h3>Earned Badges</h3>
+                                <div class="badges-grid">
+                                    <div class="badge-item">
+                                        <div class="badge-icon gold">🏆</div>
+                                        <span>Hackathon Winner</span>
+                                    </div>
+                                    <div class="badge-item">
+                                        <div class="badge-icon silver">⭐</div>
+                                        <span>Top Contributor</span>
+                                    </div>
+                                    <div class="badge-item">
+                                        <div class="badge-icon bronze">🔥</div>
+                                        <span>100 Day Streak</span>
+                                    </div>
+                                    <div class="badge-item">
+                                        <div class="badge-icon purple">🎨</div>
+                                        <span>Design Master</span>
+                                    </div>
+                                    <div class="badge-item">
+                                        <div class="badge-icon blue">🚀</div>
+                                        <span>Early Adopter</span>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Settings Page -->
+                <div id="view-settings" class="page-view hidden">
+                    <div class="settings-header">
+                        <h1>Settings</h1>
+                        <p>Manage your preferences and account settings.</p>
+                    </div>
+
+                    <div class="settings-grid">
+                        <!-- Appearance -->
+                        <div class="settings-card glass">
+                            <h3>Appearance</h3>
+                            <div class="setting-item">
+                                <div class="setting-info">
+                                    <h4>Light Mode</h4>
+                                    <p>Toggle between dark and light themes.</p>
+                                </div>
+                                <label class="toggle-switch">
+                                    <input type="checkbox" id="theme-toggle">
+                                    <span class="toggle-slider"></span>
+                                </label>
+                            </div>
+                        </div>
+
+                        <!-- Notifications -->
+                        <div class="settings-card glass">
+                            <h3>Notifications</h3>
+                            <div class="setting-item">
+                                <div class="setting-info">
+                                    <h4>Email Alerts</h4>
+                                    <p>Receive updates about new events and challenges.</p>
+                                </div>
+                                <label class="toggle-switch">
+                                    <input type="checkbox" checked>
+                                    <span class="toggle-slider"></span>
+                                </label>
+                            </div>
+                            <div class="setting-item">
+                                <div class="setting-info">
+                                    <h4>Push Notifications</h4>
+                                    <p>Get instant alerts in your browser.</p>
+                                </div>
+                                <label class="toggle-switch">
+                                    <input type="checkbox">
+                                    <span class="toggle-slider"></span>
+                                </label>
+                            </div>
+                        </div>
+
+                        <!-- Security -->
+                        <div class="settings-card glass">
+                            <h3>Security</h3>
+                            <form class="password-form" onsubmit="event.preventDefault()">
+                                <div class="input-group">
+                                    <label>Current Password</label>
+                                    <input type="password" class="glass-input" placeholder="••••••••">
+                                </div>
+                                <div class="input-group">
+                                    <label>New Password</label>
+                                    <input type="password" class="glass-input" placeholder="••••••••">
+                                </div>
+                                <button class="btn-glow" type="submit" style="margin-top: 1rem;">Update Password</button>
+                            </form>
+                        </div>
+
+                        <!-- Account -->
+                        <div class="settings-card glass">
+                            <h3>Account</h3>
+                            <p class="text-muted" style="margin-bottom: 1.5rem;">Danger zone: These actions cannot be undone.</p>
+                            <button class="btn-danger">
+                                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4"></path><polyline points="16 17 21 12 16 7"></polyline><line x1="21" y1="12" x2="9" y2="12"></line></svg>
+                                Logout
+                            </button>
+                        </div>
+                    </div>
+                </div>
+            </main>
+        </div>
+    </div>
+
+    <!-- Event Modal -->
+    <div id="event-modal" class="modal-overlay hidden fade-in">
+        <div class="modal-card glass">
+            <button id="close-modal" class="close-btn">
+                <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="18" y1="6" x2="6" y2="18"></line><line x1="6" y1="6" x2="18" y2="18"></line></svg>
+            </button>
+            <div class="modal-banner" id="modal-banner"></div>
+            <div class="modal-content">
+                <h2 id="modal-title">Event Title</h2>
+                <p class="modal-time" id="modal-time">📅 Date & Time</p>
+                <p class="modal-desc" id="modal-desc">Description</p>
+                <div class="modal-actions">
+                    <button class="btn-glow register-btn" id="modal-register-btn" style="width: 100%">Confirm Registration</button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Lightbox Modal -->
+    <div id="lightbox-modal" class="lightbox-overlay hidden">
+        <button id="close-lightbox" class="close-btn" style="position: fixed; top: 2rem; right: 2rem;">
+            <svg width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="18" y1="6" x2="6" y2="18"></line><line x1="6" y1="6" x2="18" y2="18"></line></svg>
+        </button>
+        <div class="lightbox-content">
+            <img id="lightbox-img" src="" alt="Gallery Image">
+            <p id="lightbox-caption" class="lightbox-caption"></p>
+        </div>
+    </div>
+
+    <script type="module" src="/script.js"></script>
+</body>
+</html>
+
